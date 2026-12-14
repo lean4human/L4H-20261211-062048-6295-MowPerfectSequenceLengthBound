@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "排除 K 或 M 为零。保留 K 为一和 M 为一，且 M 为一时仍有唯一合法序列位置。",
+      "clause": "length-and-index-domain",
+      "conclusion": "这一外层量化把末行的长度上界施于任意满足后续两个条件的序列，保留原猜想的一般性。",
+      "definitions": "Fin M 的元素表示从零至 M 减一的自然数下标。到复数的函数完整记录一个长度为 M 的序列。",
+      "dependencies": "把正整数识别为严格大于零的自然数，并以 Fin M 表示一整段周期。后文的 Nat.mod_lt 使用已量化的正长度。",
+      "hypotheses": "正性参数分别要求 K 大于零和 M 大于零，与原文有效字母表和有效序列长度相合。",
+      "nonvacuity": "可对每个正 K 选 M 等于一，令唯一的序列位置取一，满足其后的成员和完美条件。",
+      "quantifiers": "K、M 在所有自然数中全称量化，并由两个正性参数限定。随后对每个由 Fin M 索引的复序列全称量化。",
+      "scope_and_credit": "引言第 1–2 页以任意单位根字母表讨论 Mow 的长度猜想。第 9 节在陈述猜想之后另为构造设置二幂条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K 为一时可用字母仅有一。K 大于一时，一仍是合法字母。零永远不是正次幂为一的复数。",
+      "clause": "roots-of-unity",
+      "conclusion": "这个蕴含的前件把长度上界适用的序列限制在 µK 中，后续仍须满足完美条件。",
+      "definitions": "正 K 时，K 次单位根正是满足 z 的 K 次幂为一的复数。这个等式与第 9 节的复指数枚举等价。",
+      "dependencies": "复数幂按自然数 K 取值，等号右边的一是复数乘法单位。逐点等式与集合成员资格互相推出。",
+      "hypotheses": "唯一的取值限制是每个位置为 K 次单位根。允许同一个字母多次出现，也允许字母表中有元素未被使用。",
+      "nonvacuity": "长度一的序列 (1) 满足任意正 K 的逐项幂等式。K 为二时，四项序列 (1,1,1,−1) 同样合法。",
+      "quantifiers": "逐项限制量化每个 r 属于 Fin M，同一个正整数 K 作为字母表参数适用于全部位置。",
+      "scope_and_credit": "Mow 的陈述由 Blake 的引言和第 9 节归功。这里的字母表是其中的复单位根字母表，对根的精确乘法阶没有额外条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零位移以及其所有整数倍代表被排除。M 等于一时所有整数位移均被 M 整除，有限侧也没有正位移。",
+      "clause": "perfect-periodic-autocorrelation",
+      "conclusion": "两个方向均保留完美性。原整数位移条件可用于每个正代表，有限代表条件可用于任意非整除位移的余数。",
+      "definitions": "Finset.univ 对所有原始下标各求和一次，第二位置是 r 加位移模 M，其值在 ℂ 中取 star，即复共轭。",
+      "dependencies": "hM 使 Nat.mod_lt 证明循环索引在合法范围内。整数位移化为自然代表依赖正模数下余数唯一，复共轭取第二因子。",
+      "hypotheses": "周期自相关在每个非零循环位移等于零。位移的依赖仅来自模下标，所以负位移和超出一周期的位移都由代表元覆盖。",
+      "nonvacuity": "K 为二且 M 为四时，序列 (1,1,1,−1) 的三个非零循环位移均给出两个正项和两个负项。",
+      "quantifiers": "原文对全部不被 M 整除的整数位移提出条件。每个这样的位移恰有一个正的 Fin M 代表，而每个正代表都满足原条件。",
+      "scope_and_credit": "Blake 第 2.2 节第 3–4 页固定求和和完美定义，配合引言与第 9 节用于 Mow 的复序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 M 正好是 K 的平方时命题允许等号。M 为一且 K 为正时满足上界，K 为一时只允许完美长度为一。",
+      "clause": "quadratic-upper-bound",
+      "conclusion": "Lean 的 M ≤ K ^ 2 等价于排除 M 严格大于 K 的平方，完全对应引言所写的排除命题。",
+      "definitions": "M 是序列索引数，K 是复单位根字母表大小，K 的二次幂在自然数中比较。",
+      "dependencies": "自然数的线性序保证不超过平方和不严格超出平方等价。取否定时使用经典逻辑得到具体的反例范围。",
+      "hypotheses": "仅在序列每项的 K 次幂等于一且周期自相关在各非零模位移为零时，才要求这一结论。",
+      "nonvacuity": "K 为二时，合法完美序列 (1,1,1,−1) 有长度四，说明等号边界在目标允许的全称范围中出现。",
+      "quantifiers": "对每个正 K、正 M 及每条满足前件的序列，断言同一上界。违反全称上界只需一个满足完美条件的超界实例。",
+      "scope_and_credit": "Blake 引言和第 9 节开头均把这一上界归于 W. H. Mow。命题 9.2 证明的二幂字母表有类型递归塔上界仅覆盖其中一类序列。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df5b131894ffafa8749be0066bf556061974d6691737335df2cd8783ccf92545",
+  "repository": "lean4human/L4H-20261211-062048-6295-MowPerfectSequenceLengthBound",
+  "reviewer_operation": "site-review-BIIxgt7uWFxhZjFx0XtSIn0X2_w-l82q6ZVsLkc5j0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "引言第 1–2 页用 “Mow’s conjecture [17, 18] asserts that perfect sequences over n roots of unity of length greater than n² do not exist” 明确给出 W. H. Mow 的全称排除命题。第 3–4 页第 2.2 节固定带第二因子共轭的周期自相关和完美性，第 13 页第 9 节首段用 µK 重申同一上界。正 K、M、任意复单位根序列及全部非零模位移均由冻结命题覆盖。其成立验证原猜想，其否定给出满足全部假设且严格超过平方的反例。引言另述 Heimiller–Frank 序列达到边界。第 9 节另问构造如何迁移，命题 9.2 仅证明有类型递归塔的专门上界。固定四元数声明处理非中心扭曲或横向阵列，其量词和假设均不能解决一般的复单位根上界。Blake 的同版引文保留 open-as-of，参考文献 17 与 18 支撑作者和书目归属。管理记录的双语题名、题面、假设和引文已与当前冻结稿及 Lean 逐式核对。",
+  "source_digest": "006304692cdce5d663ff6c175c001be63f0392ed27f3c238dfe0603537ac91e3",
+  "target_id": "proposition"
+}

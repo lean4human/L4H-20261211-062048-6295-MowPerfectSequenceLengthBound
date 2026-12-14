@@ -24,6 +24,30 @@
           "value": "对复数单位根构成的固定有限字母表，给出在每个非零循环位移处周期自相关均为零的序列的统一长度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "M 等于一时没有正的循环位移，完美条件自然成立。K 等于一时所有项为一，若 M 大于一则位移一的和为非零的 M。长度等于 K 的平方时允许等号。",
+        "correspondence": {
+          "conclusion": "原文断言不存在长度严格大于字母表大小平方的完美序列。换成对每条满足假设的序列断言 M 不超过 K 的平方，保留了不等号方向和等号边界。",
+          "correspondence": "从任意整数位移取模 M 的最小非负剩余，同余位移中每个和项的索引相同。排除 M 的倍数正好保留从一到 M 减一的代表元，因而两个版本的完美条件互相推出。",
+          "definitions": "第 3 页第 2.2 节固定周期求和次序，复共轭施于位移后的第二项，第 4 页以每个非零模位移的自相关为零定义完美。第 9 节的指数型单位根字母表恰等于所有满足 z 的 K 次幂为一的复数。",
+          "hypotheses": "字母表大小 K 和长度 M 均为正整数。对任意长 M 的复序列，逐项满足 K 次幂为一，并且每个非零循环位移的周期自相关为零。这适用于全部正整数 K，允许重复或省略字母。",
+          "reviewer": "site-review-BIIxgt7uWFxhZjFx0XtSIn0X2_w-l82q6ZVsLkc5j0M",
+          "scope": "证明目标就建立原问的全称上界。否证目标在经典逻辑下等价于给出合法的 K、M 和完美序列，且 M 严格大于 K 的平方。原句明确提出该上界并另述可达例子。第 9 节的递归构造迁移问题和有类型塔都在一般上界之外。",
+          "source_statement": "Blake 的 arXiv:2611.19627v1 引言第 1–2 页原句为 “Mow’s conjecture [17, 18] asserts that perfect sequences over n roots of unity of length greater than n² do not exist”。第 13 页第 9 节首段再次明确上界是 K 的平方。"
+        },
+        "dependencies": "静态对应使用复数 star 是共轭、Finset.univ 枚举整段周期，以及 M 为正时模 M 给出合法代表这三项事实。审核固定于同一版的 README、Target 和管理引文。",
+        "domains": "Lean 中的正自然数与正整数的自然嵌入对应。Fin M 以从零到 M 减一的索引表示一段周期，值域是复数，逐项幂等式把取值限制在完整的 K 次单位根集合内。",
+        "evidence": {
+          "audit_sha256": "859f9008f5d7291e6f1e24631e2707f7bb881ee742d66c754625060f28a36dd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df5b131894ffafa8749be0066bf556061974d6691737335df2cd8783ccf92545"
+        },
+        "nonvacuity": "每个正 K 均可取长度一的序列 (1)。K 等于二时，长度四的 (1,1,1,−1) 在三个正循环位移各有两个正项和两个负项，满足假设且达到上界。",
+        "preparer": "site-publication-55e13b2aabe16222f5b432d16bbae984104e6dd8",
+        "reviewer": "site-review-BIIxgt7uWFxhZjFx0XtSIn0X2_w-l82q6ZVsLkc5j0M",
+        "source_sha256": "006304692cdce5d663ff6c175c001be63f0392ed27f3c238dfe0603537ac91e3",
+        "target_digest": "fe8925146bf2979bd4990d65c6fcf78ff73f9ba3cab93002aa35b52175e00ab1"
+      },
       "source": {
         "authors": [
           "W. H. Mow"
@@ -34,7 +58,7 @@
         "revision": "55e13b2aabe16222f5b432d16bbae984104e6dd8",
         "sha256": "006304692cdce5d663ff6c175c001be63f0392ed27f3c238dfe0603537ac91e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe8925146bf2979bd4990d65c6fcf78ff73f9ba3cab93002aa35b52175e00ab1"
     }
   }
