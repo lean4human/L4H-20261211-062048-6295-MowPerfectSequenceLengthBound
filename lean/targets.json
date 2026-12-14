@@ -31,8 +31,8 @@
         "locator": "Sam Blake’s paper, the first paragraph of the introduction across pages one and two and the opening paragraph of Section Nine on page thirteen. The correlation and perfection conventions are in the second subsection of Section Two on pages three and four.",
         "path": "README.md",
         "prior_credit": "W. H. Mow is the proposer credited by Sam Blake. Blake cites Mow’s doctoral thesis and conference paper as references seventeen and eighteen.",
-        "revision": "a57b2e8daed3d2cf1b6cbd7312225d7f5ef3aa96",
-        "sha256": "ef4077a41216fda16e66ad5a3f80f8fdd84f3566080d462a8bb6551d881082e8"
+        "revision": "55e13b2aabe16222f5b432d16bbae984104e6dd8",
+        "sha256": "006304692cdce5d663ff6c175c001be63f0392ed27f3c238dfe0603537ac91e3"
       },
       "state": "preparing",
       "target_digest": "fe8925146bf2979bd4990d65c6fcf78ff73f9ba3cab93002aa35b52175e00ab1"
